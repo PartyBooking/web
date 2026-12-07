@@ -6,7 +6,7 @@
 <title>TargetBooker — Coming soon</title>
 <meta name="description" content="Booking software for activity venues. Currently in testing with our launch venues.">
 <!-- Kept out of search results while the real site is parked. Remove this
-     line at the same time as the rewrite in vercel.json. -->
+     line at the same time as the redirects in vercel.json. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/Favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,21 +25,17 @@
     --accent-3:#7c5cff;
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
   body{
     margin:0;
     background:var(--bg);
     color:var(--text);
     font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:32px 22px;
+    padding:0 22px 72px;
     position:relative;
     overflow-x:hidden;
   }
-  /* Soft brand glow behind the card — decorative only */
+  /* Soft brand glow behind the hero — decorative only */
   body::before{
     content:"";
     position:absolute;
@@ -49,11 +45,20 @@
     background:radial-gradient(circle at 50% 50%, rgba(0,159,227,0.16), rgba(124,92,255,0.10) 42%, transparent 68%);
     pointer-events:none;
   }
-  main{
+
+  /* ── Hero ─────────────────────────────────────────────────────────── */
+  .hero{
     position:relative;
     width:100%;
     max-width:560px;
+    margin:0 auto;
     text-align:center;
+    min-height:min(100vh,760px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:48px 0 24px;
   }
   .logo{
     width:170px;max-width:60%;height:auto;
@@ -83,12 +88,12 @@
     margin:0 0 18px;
     text-wrap:balance;
   }
-  h1 .grad{
+  .grad{
     background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 45%,var(--accent-3) 100%);
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
   }
-  p{
+  .hero p{
     font-size:16px;line-height:1.65;
     color:var(--text-dim);
     margin:0 auto 14px;
@@ -100,6 +105,7 @@
     border-top:1px solid var(--border);
     font-size:14px;
     color:var(--text-faint);
+    width:100%;
   }
   .contact a{
     color:var(--accent-2);
@@ -108,11 +114,101 @@
   }
   .contact a:hover{text-decoration:underline}
   .contact a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:3px}
+
+  /* Quiet nudge that there is more below */
+  .scroll-cue{
+    margin-top:38px;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--text-faint);
+    display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+    text-decoration:none;
+  }
+  .scroll-cue:hover{color:var(--text-dim)}
+  .scroll-cue svg{animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  /* ── Features ─────────────────────────────────────────────────────── */
+  .features{
+    position:relative;
+    max-width:1120px;
+    margin:0 auto;
+    padding-top:8px;
+  }
+  .sec-head{text-align:center;max-width:600px;margin:0 auto 46px}
+  .sec-head h2{
+    font-family:Sora,Inter,sans-serif;
+    font-weight:700;
+    font-size:clamp(24px,4.4vw,34px);
+    letter-spacing:-0.02em;
+    margin:0 0 14px;
+    text-wrap:balance;
+  }
+  .sec-head p{
+    font-size:15px;line-height:1.65;color:var(--text-dim);margin:0;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:16px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px 22px;
+    transition:border-color .25s ease, transform .25s ease, background .25s ease;
+  }
+  .card:hover{
+    border-color:rgba(0,229,255,0.28);
+    background:#161628;
+    transform:translateY(-3px);
+  }
+  .art{
+    width:58px;height:58px;
+    border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:17px;
+    background:linear-gradient(145deg,rgba(0,159,227,0.16),rgba(124,92,255,0.14));
+    border:1px solid rgba(0,229,255,0.16);
+    color:var(--accent-2);
+  }
+  .art svg{width:30px;height:30px;display:block}
+  .card h3{
+    font-family:Sora,Inter,sans-serif;
+    font-weight:600;
+    font-size:16.5px;
+    letter-spacing:-0.01em;
+    margin:0 0 9px;
+    color:var(--text);
+  }
+  .card p{
+    font-size:14px;line-height:1.62;color:var(--text-dim);margin:0;
+  }
+
+  .closer{
+    text-align:center;
+    margin-top:46px;
+    padding:30px 24px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--surface);
+  }
+  .closer p{font-size:15px;line-height:1.65;color:var(--text-dim);margin:0 auto;max-width:52ch}
+  .closer a{color:var(--accent-2);text-decoration:none;font-weight:600}
+  .closer a:hover{text-decoration:underline}
+
+  @media (max-width:560px){
+    .hero{min-height:auto;padding:56px 0 8px}
+    .card{padding:21px 19px}
+    .art{width:52px;height:52px}
+    .art svg{width:27px;height:27px}
+  }
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-  <main>
+
+  <main class="hero">
     <img class="logo" src="/assets/Logo.png" alt="TargetBooker">
 
     <span class="badge"><span class="dot"></span> In testing</span>
@@ -128,11 +224,217 @@
       shortly.
     </p>
 
+    <a class="scroll-cue" href="#features">
+      What it does
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+
     <div class="contact">
       Already working with us? Sign in at
       <a href="https://app.targetbooker.com">app.targetbooker.com</a><br>
       Anything else — <a href="mailto:james@ravecreative.co.uk">james@ravecreative.co.uk</a>
     </div>
   </main>
+
+  <section class="features" id="features">
+    <div class="sec-head">
+      <h2>Everything a venue actually needs, <span class="grad">in one place</span></h2>
+      <p>From the moment a customer finds a slot to the moment they walk through the door — and the books that have to balance afterwards.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Calendar with a chosen day -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>
+            <rect x="6.5" y="13" width="4" height="4" rx="1" fill="currentColor" stroke="none" opacity=".9"/>
+          </svg>
+        </div>
+        <h3>Online booking, around the clock</h3>
+        <p>Customers pick a session, pay and confirm themselves — at eleven at night, while you're shut. No phone tag, no provisional pencil marks.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Sliders / schedule rules -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+            <circle cx="9" cy="7" r="2.3" fill="var(--surface)"/><circle cx="15" cy="12" r="2.3" fill="var(--surface)"/><circle cx="7.5" cy="17" r="2.3" fill="var(--surface)"/>
+          </svg>
+        </div>
+        <h3>Smart scheduling</h3>
+        <p>Session times, capacity and age limits are yours to set. Customers only ever see what's genuinely free, so double-bookings can't happen.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Signed waiver -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>
+            <path d="M8.5 16.5c1.2-2.4 2-2.4 2.6-1.2.5 1 1.1 1 1.7-.4.5-1.2 1.2-1.2 2.7 1.6"/>
+          </svg>
+        </div>
+        <h3>Digital waivers</h3>
+        <p>Signed before anyone arrives, chased automatically if they're not, and stored for as long as the law says — not in a lever-arch file behind the counter.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Card + split -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/>
+            <path d="M6 14.5h3.5"/><circle cx="17" cy="14.5" r="1.6" fill="currentColor" stroke="none" opacity=".85"/>
+          </svg>
+        </div>
+        <h3>Deposits or payment in full</h3>
+        <p>Take the lot up front, or a deposit with the balance chased before the day. Card payments settle straight into your own Stripe account — plus cash, bank transfer and PDQ if you want them.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Envelope with clock -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v6.3"/><path d="M3 7.8l9 5.4 9-5.4"/>
+            <path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19h7.2"/>
+            <circle cx="18" cy="18" r="3.6"/><path d="M18 16.4V18l1.1.9"/>
+          </svg>
+        </div>
+        <h3>Emails that send themselves</h3>
+        <p>Confirmation, waiver reminder, balance chaser, the week-before note, the thank-you afterwards. Written once, then they just go.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Person in a window / self-service -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8h19"/>
+            <circle cx="12" cy="12.8" r="2.1"/><path d="M8.4 17.4a4 4 0 0 1 7.2 0"/>
+          </svg>
+        </div>
+        <h3>Customers manage their own booking</h3>
+        <p>Add a player, buy another extra, move to a different day, sign an outstanding waiver — all without ringing you on a Saturday morning.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Gift card -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M3 12.5h18M12 8.5v12"/>
+            <path d="M12 8.5S10.6 4 8.6 4a2 2 0 1 0 0 4.5zM12 8.5S13.4 4 15.4 4a2 2 0 1 1 0 4.5z"/>
+          </svg>
+        </div>
+        <h3>Gift cards and discount codes</h3>
+        <p>Sell vouchers online all through December, and run codes when you need to fill a quiet Tuesday — a flat amount, a percentage, or so much off each player.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Wallet with returning arrow -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8a2 2 0 0 1 2-2h12.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <path d="M19.5 10.5H16a2 2 0 0 0 0 4h3.5"/>
+            <path d="M6.5 6V4.6a1 1 0 0 1 1.3-1l7.2 2.4"/>
+          </svg>
+        </div>
+        <h3>Account credit</h3>
+        <p>When a party shrinks, the money can go back as credit rather than out of the door — sitting on their account, ready for the next visit.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Boxes / stock -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.8l8 4.2v9.9l-8 4.3-8-4.3V7z"/><path d="M4 7l8 4.3L20 7M12 11.3V21"/>
+          </svg>
+        </div>
+        <h3>Extras, add-ons and merchandise</h3>
+        <p>Price a thing per player, per item or as a flat fee. Stocked goods count themselves down as they sell and say "sold out" when they've gone — no over-selling the last keyring.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Three activity targets -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/>
+            <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Several activities, one dashboard</h3>
+        <p>Laser tag, paintball, archery and axe throwing side by side, each with its own schedule, prices and session rules — not four systems and four logins.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Price tags -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.4 3H6a3 3 0 0 0-3 3v5.4a2 2 0 0 0 .6 1.4l7 7a2 2 0 0 0 2.8 0l5.4-5.4a2 2 0 0 0 0-2.8l-7-7A2 2 0 0 0 11.4 3z"/>
+            <circle cx="7.8" cy="7.8" r="1.5"/>
+          </svg>
+        </div>
+        <h3>Packages or per-player pricing</h3>
+        <p>A flat party package, a price per head, or different rates for adults and children — run them side by side and let the booking page work it out.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- People database -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/>
+            <path d="M16.5 7.2a3 3 0 0 1 0 5.6M18 19.5a6.4 6.4 0 0 0-2.2-4.6"/>
+          </svg>
+        </div>
+        <h3>Everyone who's ever played</h3>
+        <p>Names, dates of birth and contact details build up as you go, with birthday reminders ready to send and the whole lot exportable whenever you want it.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Bar chart -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 20.5h17"/>
+            <rect x="5.5" y="12" width="3.4" height="6"/><rect x="10.8" y="8" width="3.4" height="10"/><rect x="16.1" y="4.5" width="3.4" height="13.5"/>
+          </svg>
+        </div>
+        <h3>Where the money actually went</h3>
+        <p>Revenue month by month, taken against still outstanding, split by activity — and one click from any figure into the bookings behind it.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Tablet with tick -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M10.5 18.8h3"/>
+            <path d="M8.8 10.4l2.3 2.3 4.1-4.3"/>
+          </svg>
+        </div>
+        <h3>Front-desk check-in</h3>
+        <p>A tablet on the counter shows every party arriving, who's signed and who hasn't, and ticks them in — so the queue moves and nobody plays unsigned.</p>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <!-- Import arrow into tray -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v10.5"/><path d="M8.2 10l3.8 3.8L15.8 10"/>
+            <path d="M3.5 15.5v3a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5v-3"/>
+          </svg>
+        </div>
+        <h3>Bring your old bookings with you</h3>
+        <p>Moving from another system is a spreadsheet and an upload. Customers, parties, payments and the waivers already signed all come across.</p>
+      </article>
+
+    </div>
+
+    <div class="closer">
+      <p>
+        Every plan gets the whole platform — nothing is held back for a higher tier.
+        Want a look at it running on a real venue?
+        <a href="mailto:james@ravecreative.co.uk">Drop us a line</a>.
+      </p>
+    </div>
+  </section>
+
 </body>
 </html>
