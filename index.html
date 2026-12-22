@@ -40,7 +40,7 @@
     content:"";
     position:absolute;
     top:-30vh;left:50%;
-    width:min(900px,120vw);height:min(900px,120vw);
+    width:min(900px,100vw);height:min(900px,100vw);
     transform:translateX(-50%);
     background:radial-gradient(circle at 50% 50%, rgba(0,159,227,0.16), rgba(124,92,255,0.10) 42%, transparent 68%);
     pointer-events:none;
@@ -126,6 +126,42 @@
   .scroll-cue:hover{color:var(--text-dim)}
   .scroll-cue svg{animation:bob 2.6s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  /* ── Promo video ──────────────────────────────────────────────────── */
+  .promo{
+    position:relative;
+    max-width:960px;
+    margin:0 auto 84px;
+    scroll-margin-top:32px;
+  }
+  .promo-frame{
+    position:relative;
+    aspect-ratio:16/9;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    background:#0a0d14;
+  }
+  .promo video{width:100%;height:100%;display:block}
+  .promo-play{
+    position:absolute;inset:0;
+    display:flex;align-items:flex-end;justify-content:flex-start;
+    width:100%;padding:0 0 9% 6.8%;border:0;
+    background:rgba(7,7,13,0.10);
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .promo-play[hidden]{display:none}
+  .promo-play:hover{background:transparent}
+  .promo-play:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:16px}
+  .promo-play span{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:15px 26px 15px 22px;
+    border-radius:99px;
+    background:#fff;color:#07070d;
+    font-family:Sora,Inter,sans-serif;font-weight:700;font-size:16px;
+  }
+  .promo-play svg{width:18px;height:18px;display:block}
 
   /* ── Features ─────────────────────────────────────────────────────── */
   .features{
@@ -265,6 +301,8 @@
     .hero{min-height:auto;padding:56px 0 8px}
     .card{padding:21px 19px}
     .art{width:52px;height:52px}
+    .promo{margin:32px auto 60px}
+    .promo-play span{padding:12px 20px 12px 17px;font-size:14px}
     .art svg{width:27px;height:27px}
   }
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -288,7 +326,7 @@
       shortly — here's what it does in the meantime.
     </p>
 
-    <a class="scroll-cue" href="#features">
+    <a class="scroll-cue" href="#video">
       What it does
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </a>
@@ -299,6 +337,23 @@
       Anything else — <a href="mailto:james@ravecreative.co.uk">james@ravecreative.co.uk</a>
     </div>
   </main>
+
+  <section class="promo" id="video" aria-label="TargetBooker video">
+    <div class="promo-frame">
+      <!-- preload="none": nothing is downloaded until someone presses play -->
+      <video id="promo-video" controls playsinline preload="none"
+             width="1920" height="1080" poster="/assets/promo-poster.jpg"
+             aria-label="A 38 second tour of TargetBooker. Music and on-screen text, no speech.">
+        <source src="/assets/promo.mp4" type="video/mp4">
+      </video>
+      <button class="promo-play" id="promo-play" type="button" hidden>
+        <span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6v16.8a1 1 0 0 0 1.5.9l13.6-8.4a1 1 0 0 0 0-1.8L7.5 2.7A1 1 0 0 0 6 3.6z"/></svg>
+          Watch the video
+        </span>
+      </button>
+    </div>
+  </section>
 
   <section class="features" id="features">
     <div class="sec-head">
@@ -566,6 +621,24 @@
   </section>
 
 <script>
+// Big play button over the poster. Without JavaScript it stays hidden and the
+// browser's own video controls do the job.
+(function(){
+  var video = document.getElementById('promo-video');
+  var play = document.getElementById('promo-play');
+  if (!video || !play) return;
+  video.controls = false;
+  play.hidden = false;
+  function started(){ play.hidden = true; video.controls = true; }
+  video.addEventListener('play', started);
+  play.addEventListener('click', function(){
+    started();
+    video.focus();
+    var p = video.play();
+    if (p && p.catch) p.catch(function(){});
+  });
+})();
+
 (function(){
   var form = document.getElementById('signup-form');
   if (!form) return;
