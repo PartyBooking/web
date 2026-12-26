@@ -37,6 +37,9 @@
   .hero::before{content:"";position:absolute;inset:0 0 190px;background:var(--blue);z-index:-1}
   h1{font-size:clamp(42px,7.5vw,104px);line-height:1;letter-spacing:-.045em}
   .hero-foot{margin:34px 0 52px}
+  /* The launch offer. Boxed in the logo blue so it reads as a claim being
+     made, not another line of the paragraph above it. */
+  .hero-foot .offer{margin-top:16px;display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:10px 16px;font-size:18px;font-weight:500}
   .hero-foot p{font-size:21px;line-height:1.45;max-width:35em;font-weight:500}
 
   .film{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:10px;overflow:hidden}
@@ -153,6 +156,7 @@
     <h1>Booking software<br>for activity venues</h1>
     <div class="hero-foot">
       <p>Online bookings, digital waivers, automated emails and payments, built for laser tag, paintball, archery and axe throwing. Coming soon: we’re testing with our first venues now.</p>
+      <p class="offer"><strong>3 months free</strong> on every plan when we open. No charge until your trial ends.</p>
     </div>
     <div class="film" id="video">
       <!-- preload="none": nothing is downloaded until someone presses play -->
@@ -236,7 +240,7 @@
   <section class="join" id="signup">
     <div>
       <h2>Want a look when it’s ready?</h2>
-      <p>Leave your email and we’ll be in touch when it opens. We won’t pass your details to anyone.</p>
+      <p>Leave your email and we’ll be in touch when it opens — with 3 months free on whichever plan you pick. We won’t pass your details to anyone.</p>
       <div class="move">
         <h3>Bring your old bookings with you</h3>
         <p>Moving from another system is a spreadsheet and an upload. Customers, parties, payments and the waivers already signed all come across.</p>

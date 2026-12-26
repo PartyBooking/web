@@ -192,6 +192,9 @@ ul{margin:0;padding:0;}
 .price-card .amount .num{font-family:'Sora',sans-serif;font-size:2.6rem;font-weight:700;}
 .price-card .amount .per{color:var(--text-faint);font-size:.9rem;}
 .price-card .billed{color:var(--text-faint);font-size:.82rem;margin-bottom:26px;}
+/* The launch offer, sat with the price it applies to rather than only in the
+   page heading. Same pill as .save-badge so it reads as good news. */
+.price-card .trial-free{display:inline-block;background:rgba(33,230,161,0.15);color:var(--success);font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;}
 .price-card ul{margin-bottom:28px;flex:1;}
 .price-card li{
   display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:.92rem;color:var(--text-dim);
