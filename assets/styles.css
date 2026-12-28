@@ -275,6 +275,15 @@ footer{border-top:1px solid var(--border);padding:64px 0 32px;margin-top:40px;}
   .nav-cta .btn-ghost{display:none;}
 }
 
+/* On a narrow phone the Get started pill wrapped onto two lines and sat on top
+   of the logo. Smaller pill, smaller gap, and it fits on one line again. */
+@media(max-width:460px){
+  .nav .container{gap:10px;}
+  .nav .brand img{height:28px !important;}
+  .nav-cta{gap:8px;}
+  .nav-cta .btn-primary{padding:10px 15px;font-size:.86rem;white-space:nowrap;}
+}
+
 .skip-link{position:absolute;left:-999px;top:0;}
 .skip-link:focus{left:12px;top:12px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:200;}
 

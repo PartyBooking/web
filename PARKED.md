@@ -20,3 +20,14 @@ untouched — they're just redirected to the parked page for now.
 - **`vercel.json` allows no comments.** It's validated against a strict
   schema, so a `"//"` key fails the build with an invalid-config error
   rather than being ignored. That's why this note lives in a file.
+
+## The video guides are live while the rest is parked
+
+`/guides` and `/guides/<name>` are not in the `redirects` list, so they work
+now even though the rest of the site sends people to the parked page. They
+carry the same `noindex, nofollow` tag as the parked page — drop it from
+`guides.html` and `guides/*.html` when you unpark everything else.
+
+The pages are generated: if a guide is re-recorded, drop the new file in
+`assets/guides/` (re-encode it for the web first) and update the chapter
+times in that guide's page by hand, or regenerate from the voiceover scripts.

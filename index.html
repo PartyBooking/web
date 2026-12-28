@@ -92,6 +92,22 @@
   .after{display:grid;grid-template-columns:8fr 4fr;gap:28px;margin-top:52px;align-items:end}
   .after img{width:100%;border-radius:10px;box-shadow:0 0 0 1px rgba(10,13,20,.12)}
 
+  /* The video guides, shown on the way down rather than only linked in the
+     nav — the nav links are hidden on a phone. */
+  .tour{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}
+  .tour .btn{margin-top:26px}
+  .tour p{color:var(--grey);font-size:19px;margin-top:18px;max-width:26em}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+  .tour-grid a{text-decoration:none}
+  .tour-grid .shot{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  .tour-grid a:hover .shot{box-shadow:0 0 0 2px var(--blue)}
+  .tour-grid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .tour-grid b{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:6px;padding:6px 9px;font-size:14px;line-height:1}
+  .tour-grid h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.015em;margin-top:13px}
+  .tour-grid a:hover h3{text-decoration:underline}
+  .tour-grid span{display:block;color:var(--grey);font-size:16px;margin-top:3px}
+  @media (max-width:1000px){.tour{grid-template-columns:1fr;gap:34px}.tour-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){.tour-grid{grid-template-columns:1fr;gap:26px}}
   .join{background:var(--blue);margin-top:128px;padding:96px var(--edge);display:grid;grid-template-columns:6fr 5fr;gap:56px 88px}
   .join h2+p{margin-top:22px;font-size:20px;max-width:27em}
   .move{margin-top:52px;max-width:29em}
@@ -152,6 +168,7 @@
   <a href="/" aria-label="TargetBooker home"><img src="/assets/site/logo-ink.png" width="800" height="126" alt="TargetBooker"></a>
   <nav aria-label="Main">
     <a href="#features">What it does</a>
+    <a href="/guides">Video guides</a>
     <a href="https://app.targetbooker.com">Sign in</a>
     <a class="btn" href="#signup">Keep me posted</a>
   </nav>
@@ -240,6 +257,42 @@
       <div><h3>Where the money actually went</h3><p>Revenue month by month, taken against still outstanding, split by activity, and one click from any figure into the bookings behind it.</p></div>
       <div><h3>Everyone who’s ever played</h3><p>Names, dates of birth and contact details build up as you go, with birthday reminders ready to send and the whole lot exportable whenever you want it.</p></div>
       <div><h3>Account credit</h3><p>When a party shrinks, the money can go back as credit rather than out of the door, sitting on their account ready for the next visit.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="guides">
+    <div class="tour">
+      <div>
+        <h2>See it working</h2>
+        <p>Twenty-one short guides, about two minutes each, covering the whole system — setting it up, taking bookings, the front desk, the emails and the money. Captioned, so you can watch them with the sound off.</p>
+        <a class="btn" href="/guides">Watch the guides</a>
+      </div>
+      <div class="tour-grid">
+        <a href="/guides/01-getting-started">
+          <span class="shot"><img src="/assets/guides/01-getting-started.webp" width="960" height="540" alt="" loading=lazy><b>1:55</b></span>
+          <h3>Getting started</h3>
+        </a>
+        <a href="/guides/08-taking-and-finding-bookings">
+          <span class="shot"><img src="/assets/guides/08-taking-and-finding-bookings.webp" width="960" height="540" alt="" loading=lazy><b>1:56</b></span>
+          <h3>Taking and finding bookings</h3>
+        </a>
+        <a href="/guides/13-check-in">
+          <span class="shot"><img src="/assets/guides/13-check-in.webp" width="960" height="540" alt="" loading=lazy><b>2:07</b></span>
+          <h3>Check-in</h3>
+        </a>
+        <a href="/guides/12-disclaimers">
+          <span class="shot"><img src="/assets/guides/12-disclaimers.webp" width="960" height="540" alt="" loading=lazy><b>1:56</b></span>
+          <h3>Disclaimers</h3>
+        </a>
+        <a href="/guides/16-emails">
+          <span class="shot"><img src="/assets/guides/16-emails.webp" width="960" height="540" alt="" loading=lazy><b>2:47</b></span>
+          <h3>Emails</h3>
+        </a>
+        <a href="/guides/21-party-invites">
+          <span class="shot"><img src="/assets/guides/21-party-invites.webp" width="960" height="540" alt="" loading=lazy><b>1:58</b></span>
+          <h3>Party invites</h3>
+        </a>
+      </div>
     </div>
   </section>
 
